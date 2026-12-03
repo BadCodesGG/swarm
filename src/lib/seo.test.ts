@@ -1,0 +1,70 @@
+import { readdirSync } from "node:fs";
+import path from "node:path";
+import { describe, expect, it } from "vitest";
+import { INDEXED_PATHS, robotsRules, serializeJsonLd, siteJsonLd, sitemapEntries } from "./seo";
+import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "./site";
+
+/** Every page route under src/app, as a URL path ("/", "/about", "/inside/load"). */
+function pageRoutes(): string[] {
+  const app = path.resolve(import.meta.dirname, "../app");
+  return readdirSync(app, { recursive: true, encoding: "utf8" })
+    .filter((f) => path.basename(f) === "page.tsx")
+    .map((f) => {
+      const dir = path.dirname(f).split(path.sep).filter((s) => s !== ".");
+      return `/${dir.join("/")}`;
+    })
+    .sort();
+}
+
+describe("sitemapEntries", () => {
+  it("lists every page route under src/app", () => {
+    expect([...INDEXED_PATHS].sort()).toEqual(pageRoutes());
+  });
+
+  it("gives each route one absolute URL on the site's origin", () => {
+    const entries = sitemapEntries();
+    expect(entries).toHaveLength(INDEXED_PATHS.length);
+    const origin = new URL(SITE_URL).origin;
+    for (const e of entries) {
+      const url = new URL(e.url);
+      expect(url.origin).toBe(origin);
+      expect(e.url.startsWith("http")).toBe(true);
+    }
+    expect(new Set(entries.map((e) => e.url)).size).toBe(entries.length);
+    expect(entries.map((e) => new URL(e.url).pathname).sort()).toEqual(INDEXED_PATHS.map((p) => p).sort());
+  });
+});
+
+describe("robotsRules", () => {
+  it("allows every crawler everywhere and points at the sitemap", () => {
+    const r = robotsRules();
+    expect(r.rules).toEqual({ userAgent: "*", allow: "/" });
+    expect(r.sitemap).toBe(`${new URL(SITE_URL).origin}/sitemap.xml`);
+  });
+});
+
+describe("siteJsonLd", () => {
+  it("is a schema.org WebApplication with the required fields", () => {
+    const ld = siteJsonLd();
+    expect(ld["@context"]).toBe("https://schema.org");
+    expect(ld["@type"]).toBe("WebApplication");
+    expect(ld.name).toBe(SITE_NAME);
+    expect(ld.url).toBe(new URL("/", SITE_URL).href);
+    expect(ld.description).toBe(SITE_DESCRIPTION);
+    expect(ld.author).toEqual({ "@type": "Organization", name: "BadCodes", url: "https://badcodes.dev" });
+    expect(ld.applicationCategory.length).toBeGreaterThan(0);
+    expect(ld.operatingSystem).toBe("Any (web browser)");
+  });
+});
+
+describe("serializeJsonLd", () => {
+  it("escapes < so the text can never close the script element", () => {
+    const out = serializeJsonLd({ name: "</script><img src=x onerror=alert(1)>" });
+    expect(out).not.toContain("<");
+    expect(JSON.parse(out)).toEqual({ name: "</script><img src=x onerror=alert(1)>" });
+  });
+
+  it("round-trips the site object", () => {
+    expect(JSON.parse(serializeJsonLd(siteJsonLd()))).toEqual(siteJsonLd());
+  });
+});

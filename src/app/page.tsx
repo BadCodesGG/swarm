@@ -7,7 +7,7 @@ import { pageMetadata, SITE_DESCRIPTION } from "@/lib/site";
 // No three here: the landing is static markup and SVG, and `npm run test:smoke` fails if any
 // script on `/` carries `WebGPURenderer`.
 export const metadata: Metadata = pageMetadata({
-  title: "Swarm: an experiment in two acts",
+  title: "Swarm: an AI agent swarm in WebGPU, in two acts",
   description: SITE_DESCRIPTION,
   path: "/",
 });

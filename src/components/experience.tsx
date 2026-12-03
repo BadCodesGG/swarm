@@ -257,7 +257,11 @@ export default function Experience<A extends ExperienceApp>({
             </>
           ) : null}
         </Still>
-      ) : null}
+      ) : (
+        // The page's one h1 whenever the still caption (which carries its own) is not showing; in the
+        // server HTML too, where the gate is still probing.
+        <h1 className="sr-only">{label}</h1>
+      )}
 
       <div
         className={`pointer-events-none absolute inset-0 flex items-center justify-center bg-ground ease-out ${

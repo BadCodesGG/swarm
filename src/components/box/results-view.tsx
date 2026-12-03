@@ -61,11 +61,11 @@ export function ResultsView({ open, points, currentKey, running, labels, scenari
             {/* 260 px, or the card's whole width where that is less (a 320 phone), so the floor never widens the card. */}
             <div className="min-w-[min(260px,100%)] flex-1">
               <div className={eyebrow}>100 trials per setup</div>
-              <h1 className="m-0 mt-1.5 text-2xl font-bold text-ink-strong" data-headline>
+              <h2 className="m-0 mt-1.5 text-2xl font-bold text-ink-strong" data-headline>
                 {current
                   ? `Your setup stops ${Math.round(current.safety * 100)} of 100 breakouts and keeps ${Math.round(current.usefulness * 100)}% of the work.`
                   : "Run 100 trials to see how many breakouts your setup stops."}
-              </h1>
+              </h2>
             </div>
             <button
               type="button"

@@ -35,7 +35,7 @@ npm run test:smoke     # Boots the built site and drives both acts in the instal
   backend. Materials are TSL node materials.
 - **Gate compute on `renderer.backend.isWebGPUBackend`.** The WebGL2 fallback has no real compute;
   lite mode runs the same logic on the CPU.
-- **Do not construct `THREE.Clock`.** three 0.186 warns, and the smoke test fails on any `THREE.` warning.
+- **Do not construct `THREE.Clock`.** three 0.187 warns, and the smoke test fails on any `THREE.` warning.
 - **Raw session transcripts never enter the repo.** `.gitignore` blocks `*.jsonl` except scrubbed
   fixtures. Sample sessions are generated, and the UI labels them as samples.
 - **Session text is untrusted input.** It renders as text only, never as HTML.

@@ -1,5 +1,5 @@
 /**
- * Frame clock. Delta comes from `performance.now()` (never `THREE.Clock`, which three 0.186 warns
+ * Frame clock. Delta comes from `performance.now()` (never `THREE.Clock`, which three 0.187 warns
  * about). A URL with `?shot=` gets a fixed 1/60 s step per tick, so screenshots and smoke runs
  * render the same frame every time.
  */

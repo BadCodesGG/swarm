@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "./site";
+import { SITE_AUTHOR, SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "./site";
 
 /**
  * Every page a visitor can land on, for the sitemap. `seo.test.ts` walks `src/app` for `page.tsx`
@@ -32,7 +32,7 @@ export function siteJsonLd() {
     name: SITE_NAME,
     url: siteUrl("/"),
     description: SITE_DESCRIPTION,
-    author: { "@type": "Organization", name: "BadCodes", url: "https://badcodes.dev" },
+    author: { "@type": "Organization", ...SITE_AUTHOR },
     applicationCategory: "EducationalApplication",
     operatingSystem: "Any (web browser)",
   };

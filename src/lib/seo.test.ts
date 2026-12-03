@@ -2,7 +2,7 @@ import { readdirSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { INDEXED_PATHS, robotsRules, serializeJsonLd, siteJsonLd, sitemapEntries } from "./seo";
-import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "./site";
+import { HOME_TITLE, pageMetadata, SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "./site";
 
 /** Every page route under src/app, as a URL path ("/", "/about", "/inside/load"). */
 function pageRoutes(): string[] {
@@ -28,10 +28,9 @@ describe("sitemapEntries", () => {
     for (const e of entries) {
       const url = new URL(e.url);
       expect(url.origin).toBe(origin);
-      expect(e.url.startsWith("http")).toBe(true);
     }
     expect(new Set(entries.map((e) => e.url)).size).toBe(entries.length);
-    expect(entries.map((e) => new URL(e.url).pathname).sort()).toEqual(INDEXED_PATHS.map((p) => p).sort());
+    expect(entries.map((e) => new URL(e.url).pathname).sort()).toEqual([...INDEXED_PATHS].sort());
   });
 });
 
@@ -66,5 +65,25 @@ describe("serializeJsonLd", () => {
 
   it("round-trips the site object", () => {
     expect(JSON.parse(serializeJsonLd(siteJsonLd()))).toEqual(siteJsonLd());
+  });
+});
+
+describe("the home title", () => {
+  it("says what the site is: an AI agent swarm, drawn in WebGPU", () => {
+    expect(HOME_TITLE).toMatch(/AI agent swarm/);
+    expect(HOME_TITLE).toMatch(/WebGPU/);
+  });
+
+  it("is the card title and description too, on the home page and below it", () => {
+    for (const [title, path] of [[HOME_TITLE, "/"], ["About", "/about"]] as const) {
+      const m = pageMetadata({ title, description: SITE_DESCRIPTION, path });
+      const og = m.openGraph as { title: string; description: string };
+      const tw = m.twitter as { title: string; description: string };
+      const card = path === "/" ? title : `${title} | ${SITE_NAME}`;
+      expect(og.title).toBe(card);
+      expect(tw.title).toBe(card);
+      expect(og.description).toBe(m.description);
+      expect(tw.description).toBe(m.description);
+    }
   });
 });

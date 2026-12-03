@@ -2,12 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { SiteFooter, SiteHeader } from "@/components/site-chrome";
-import { pageMetadata, SITE_DESCRIPTION } from "@/lib/site";
+import { HOME_TITLE, pageMetadata, SITE_DESCRIPTION } from "@/lib/site";
 
 // No three here: the landing is static markup and SVG, and `npm run test:smoke` fails if any
 // script on `/` carries `WebGPURenderer`.
 export const metadata: Metadata = pageMetadata({
-  title: "Swarm: an AI agent swarm in WebGPU, in two acts",
+  title: HOME_TITLE,
   description: SITE_DESCRIPTION,
   path: "/",
 });

@@ -79,7 +79,7 @@ text, id and name replaced and every timestamp moved to a fixed epoch.
 
 ## Running it
 
-Node 22 or 24.
+Node 22 (22.13 or later) or 24.
 
 ```bash
 git clone https://github.com/BadCodesGG/swarm.git

@@ -2,7 +2,7 @@
 
 Scope is the approved plan (`typed-percolating-truffle.md`): `/` landing, `/inside` (Act 1),
 `/box` (Act 2), `/about`. Every engine convention follows `../cubic-mm`. React owns the HUD and
-overlays only; the scenes are vanilla three r186 `WebGPURenderer` + TSL in `src/engine/`, loaded
+overlays only; the scenes are vanilla three r187 `WebGPURenderer` + TSL in `src/engine/`, loaded
 on the client after a capability probe; `/` and `/about` load no three. The site has no accounts,
 no API routes and no stored user data (a few preferences and the tour flags only), so there is no authorization surface; the Box "layers" are
 simulated containment, not app access control.

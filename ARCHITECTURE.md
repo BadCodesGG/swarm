@@ -201,7 +201,8 @@ still image as props, shared by both acts); `inside/` (`hud`, `scrubber`, `count
 `source-switcher`, `file-drop`, `detail-card`); `sample-tag.tsx`; `box/panel.tsx`,
 `box/trials-plot.tsx` (SVG); `audio-toggle.tsx`; `use-engine.ts` (`useSyncExternalStore` on the
 bus plus rAF polling, as cubic-mm's `use-hud.ts`). Routes `src/app/{page,inside/page,box/page,
-about/page}.tsx`, each through `pageMetadata()`.
+about/page}.tsx`, each through `pageMetadata()`; `robots.ts` and `sitemap.ts` read `src/lib/seo.ts`,
+whose `INDEXED_PATHS` a test keeps in step with every `page.tsx`.
 
 `inside/` now also holds the instrument bank (`bank`, `charts`, `stage-strip`, `now-panel`, `key-panel`,
 `agent-lanes`), `roster`, `station-panel`, `recap-card`, `moment` (the shareable URL, samples only)
@@ -365,7 +366,9 @@ migrations; an unknown value falls back to its default on read.
 13. **`EventBus` is generic over an event map**, one per act. Rejected: one shared map.
 14. **Departures from cubic-mm:** audio off by default (the plan), `swarm-*` keys, `window.__swarm`.
 15. **Session text renders only as React text; ESLint `react/no-danger` is an error.** The import
-    is untrusted input. Rejected: a sanitizer (nothing should be HTML at all).
+    is untrusted input. Rejected: a sanitizer (nothing should be HTML at all). The one disabled line
+    is the root layout's JSON-LD script: a static object from `src/lib/seo.ts` built from site
+    constants, never session text, serialised with `<` escaped.
 16. **Widen the fixture `.gitignore` negation to `!src/lib/trace/__fixtures__/**/*.jsonl`.** The
     current `__fixtures__/*.jsonl` negation leaves the `subagents/` child files ignored.
 17. **Sequencing: the Act 1 hero frame lands before the parser**, on the contract and a minimal

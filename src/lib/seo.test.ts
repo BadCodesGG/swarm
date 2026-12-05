@@ -35,24 +35,26 @@ describe("sitemapEntries", () => {
 });
 
 describe("robotsRules", () => {
-  it("allows every crawler everywhere and points at the sitemap", () => {
+  it("allows every crawler everywhere but the IndexNow rewrite target, and points at the sitemap", () => {
     const r = robotsRules();
-    expect(r.rules).toEqual({ userAgent: "*", allow: "/" });
+    expect([r.rules].flat()[0]).toEqual({ userAgent: "*", allow: "/", disallow: ["/indexnow/"] });
     expect(r.sitemap).toBe(`${new URL(SITE_URL).origin}/sitemap.xml`);
   });
 });
 
 describe("siteJsonLd", () => {
-  it("is a schema.org WebApplication with the required fields", () => {
+  it("is a schema.org graph holding the site's WebSite and its WebApplication with the required fields", () => {
     const ld = siteJsonLd();
     expect(ld["@context"]).toBe("https://schema.org");
-    expect(ld["@type"]).toBe("WebApplication");
-    expect(ld.name).toBe(SITE_NAME);
-    expect(ld.url).toBe(new URL("/", SITE_URL).href);
-    expect(ld.description).toBe(SITE_DESCRIPTION);
-    expect(ld.author).toEqual({ "@type": "Organization", name: "BadCodes", url: "https://badcodes.dev" });
-    expect(ld.applicationCategory.length).toBeGreaterThan(0);
-    expect(ld.operatingSystem).toBe("Any (web browser)");
+    const nodes = ld["@graph"] as Record<string, unknown>[];
+    expect(nodes.map((n) => n["@type"])).toEqual(["WebSite", "WebApplication"]);
+    const app = nodes[1];
+    expect(app.name).toBe(SITE_NAME);
+    expect(app.url).toBe(new URL(SITE_URL).origin);
+    expect(app.description).toBe(SITE_DESCRIPTION);
+    expect(app.author).toEqual({ "@id": "https://badcodes.dev/#person" });
+    expect(app.applicationCategory).toBe("EducationalApplication");
+    expect(app.operatingSystem).toBe("Any (web browser)");
   });
 });
 

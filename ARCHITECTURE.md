@@ -202,7 +202,12 @@ still image as props, shared by both acts); `inside/` (`hud`, `scrubber`, `count
 `box/trials-plot.tsx` (SVG); `audio-toggle.tsx`; `use-engine.ts` (`useSyncExternalStore` on the
 bus plus rAF polling, as cubic-mm's `use-hud.ts`). Routes `src/app/{page,inside/page,box/page,
 about/page}.tsx`, each through `pageMetadata()`; `robots.ts` and `sitemap.ts` read `src/lib/seo.ts`,
-whose `INDEXED_PATHS` a test keeps in step with every `page.tsx`.
+whose `INDEXED_PATHS` a test keeps in step with every `page.tsx`. `src/lib/seo-kit/` is the shared
+badcodes.dev kit, copied byte for byte (never edited here, so ESLint ignores it): robots names the AI
+crawlers only to allow them, the root layout's JSON-LD is a WebSite part of badcodes.dev plus the
+WebApplication, and `/llms.txt`, `/llms-full.txt` and the home page's About, How it works and FAQ
+(with its FAQPage JSON-LD) all read `src/lib/home-content.ts`. `/<INDEXNOW_KEY>.txt` is rewritten to
+`app/indexnow/[key]`, a 404 until the env var is set.
 
 `inside/` now also holds the instrument bank (`bank`, `charts`, `stage-strip`, `now-panel`, `key-panel`,
 `agent-lanes`), `roster`, `station-panel`, `recap-card`, `moment` (the shareable URL, samples only)

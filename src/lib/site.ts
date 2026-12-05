@@ -12,8 +12,6 @@ export const SITE_NAME = "Swarm";
 /** The home page's `<title>`, og:title and twitter:title. */
 export const HOME_TITLE = "Swarm: an AI agent swarm in WebGPU, in two acts";
 
-/** Who made the site, as the JSON-LD author names it. */
-export const SITE_AUTHOR = { name: "BadCodes", url: "https://badcodes.dev" } as const;
 export const SITE_DESCRIPTION =
   "Inside an AI: watch a real agent swarm think, then see what happens when one tries to leave the box.";
 

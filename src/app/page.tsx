@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { SiteFooter, SiteHeader } from "@/components/site-chrome";
+import { ABOUT, FAQ, HOW_IT_WORKS } from "@/lib/home-content";
+import { faqPage, graph, JsonLd } from "@/lib/seo-kit";
 import { HOME_TITLE, pageMetadata, SITE_DESCRIPTION } from "@/lib/site";
 
 // No three here: the landing is static markup and SVG, and `npm run test:smoke` fails if any
@@ -188,30 +190,104 @@ const SWARM_ART = (
   </svg>
 );
 
+const eyebrow = "m-0 font-mono text-xs font-medium tracking-[0.18em] text-label";
+const h2 = "m-0 scroll-mt-16 text-[28px] leading-tight font-bold tracking-[-0.01em] text-ink-strong";
+
+/**
+ * What Swarm is, how to use it and the FAQ, below the two doors: server-rendered, so crawlers and
+ * readers without JavaScript get the same text. The copy lives in src/lib/home-content.ts, which
+ * also feeds the FAQPage JSON-LD and llms-full.txt.
+ */
+function HomeCopy() {
+  return (
+    <div className="relative z-[1] mx-auto box-border flex w-full max-w-[1312px] flex-col gap-14 px-5 pt-10 pb-12 text-[17px] leading-[1.6] text-body sm:px-8">
+      <JsonLd data={graph(faqPage(FAQ))} />
+      <div className="grid gap-14 border-t border-panel-border pt-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-x-20">
+        <section aria-labelledby="about" className="flex max-w-[44rem] flex-col gap-4">
+          <p className={eyebrow}>ABOUT</p>
+          <h2 id="about" className={h2}>
+            About Swarm
+          </h2>
+          {ABOUT.map((p) => (
+            <p key={p.slice(0, 32)} className="m-0">
+              {p}
+            </p>
+          ))}
+          <p className="m-0">
+            <Link href="/about" className="text-ink underline decoration-rule underline-offset-[3px] hover:text-white hover:decoration-label focus-visible:rounded focus-visible:ring-2 focus-visible:ring-layer-1 focus-visible:outline-none">
+              More on the samples, privacy and sources
+            </Link>
+          </p>
+        </section>
+        <section aria-labelledby="how-it-works" className="flex max-w-[44rem] flex-col gap-4">
+          <p className={eyebrow}>HOW IT WORKS</p>
+          <h2 id="how-it-works" className={h2}>
+            How it works
+          </h2>
+          <ol className="m-0 flex list-none flex-col gap-5 p-0">
+            {HOW_IT_WORKS.map((step, i) => (
+              <li key={step.title} className="grid grid-cols-[2rem_minmax(0,1fr)] gap-2">
+                <span className="pt-[3px] font-mono text-sm text-opus">{String(i + 1).padStart(2, "0")}</span>
+                <span className="flex min-w-0 flex-col gap-1">
+                  <h3 className="m-0 text-[17px] font-semibold text-ink-strong">{step.title}</h3>
+                  <span>{step.body}</span>
+                </span>
+              </li>
+            ))}
+          </ol>
+        </section>
+      </div>
+      <section aria-labelledby="faq" className="flex max-w-[44rem] flex-col gap-4">
+        <p className={eyebrow}>FAQ</p>
+        <h2 id="faq" className={h2}>
+          Frequently asked questions
+        </h2>
+        <dl className="m-0 flex flex-col gap-6">
+          {FAQ.map((item) => (
+            <div key={item.question} className="flex flex-col gap-1 border-l border-panel-border pl-4">
+              <dt className="font-semibold text-ink-strong">{item.question}</dt>
+              <dd className="m-0">{item.answer}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+    </div>
+  );
+}
+
 export default function Home() {
   return (
-    <div
-      className="relative flex min-h-screen flex-1 flex-col overflow-hidden text-ink"
-      style={{ background: "radial-gradient(1100px 800px at 72% 46%, #10162a 0%, #0a0d17 45%, #070910 100%)" }}
-    >
+    <div className="relative flex min-h-screen flex-1 flex-col overflow-hidden bg-[#070910] text-ink">
       <SiteHeader />
-      <main className="relative z-[1] mx-auto box-border grid w-full max-w-[1312px] grid-cols-[repeat(auto-fit,minmax(min(520px,100%),1fr))] items-center gap-8 px-5 pt-12 pb-8 sm:px-8">
-        <div className="flex min-w-0 flex-col gap-7">
-          <p className="m-0 flex items-center gap-3 font-mono text-xs font-medium tracking-[0.18em] text-opus">
-            <span className="h-px w-7 bg-opus" aria-hidden="true" />
-            AN EXPERIMENT IN TWO ACTS
-          </p>
-          <h1 className="m-0 text-[clamp(88px,12vw,168px)] leading-[0.86] font-black tracking-[-0.055em] text-ink-strong">Swarm</h1>
-          <p className="m-0 max-w-[34ch] text-[clamp(20px,2vw,25px)] leading-[1.4] text-pretty text-muted">
-            An AI that does real work is not one mind. It is a swarm: one voice that plans, and many that search, read, write and report back.
-          </p>
-          <nav aria-label="Acts" className="mt-2 flex max-w-[600px] flex-col gap-3">
-            <Door href="/inside" n="01" title="Inside" line="Fly through an agent swarm, replayed from a sample session or from your own. Your session never leaves your browser." tone="opus" art={INSIDE_ART} />
-            <Door href="/box" n="02" title="The Box" line="A labelled simulation of three fictional labs. Switch the guardrails off one by one, then defend them or play the agent." tone="escape" art={BOX_ART} />
-          </nav>
-          <p className="m-0 max-w-[600px] font-mono text-xs leading-relaxed text-faint">Each act opens with a short tour. Press ? inside either one for its keys.</p>
+      <main className="relative z-[1] flex flex-col">
+        <div className="relative">
+          {/* The glow sits behind the hero (and the header above it) only, so the copy below cannot pull it
+              down the page; it fades out at its foot so it never ends in an edge. */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 -top-40 bottom-0 -z-10"
+            style={{ background: "linear-gradient(to bottom, transparent 70%, #070910), radial-gradient(1100px 800px at 72% 46%, #10162a 0%, #0a0d17 45%, #070910 100%)" }}
+          />
+          <div className="mx-auto box-border grid w-full max-w-[1312px] grid-cols-[repeat(auto-fit,minmax(min(520px,100%),1fr))] items-center gap-8 px-5 pt-12 pb-8 sm:px-8">
+            <div className="flex min-w-0 flex-col gap-7">
+              <p className="m-0 flex items-center gap-3 font-mono text-xs font-medium tracking-[0.18em] text-opus">
+                <span className="h-px w-7 bg-opus" aria-hidden="true" />
+                AN EXPERIMENT IN TWO ACTS
+              </p>
+              <h1 className="m-0 text-[clamp(88px,12vw,168px)] leading-[0.86] font-black tracking-[-0.055em] text-ink-strong">Swarm</h1>
+              <p className="m-0 max-w-[34ch] text-[clamp(20px,2vw,25px)] leading-[1.4] text-pretty text-muted">
+                An AI that does real work is not one mind. It is a swarm: one voice that plans, and many that search, read, write and report back.
+              </p>
+              <nav aria-label="Acts" className="mt-2 flex max-w-[600px] flex-col gap-3">
+                <Door href="/inside" n="01" title="Inside" line="Fly through an agent swarm, replayed from a sample session or from your own. Your session never leaves your browser." tone="opus" art={INSIDE_ART} />
+                <Door href="/box" n="02" title="The Box" line="A labelled simulation of three fictional labs. Switch the guardrails off one by one, then defend them or play the agent." tone="escape" art={BOX_ART} />
+              </nav>
+              <p className="m-0 max-w-[600px] font-mono text-xs leading-relaxed text-faint">Each act opens with a short tour. Press ? inside either one for its keys.</p>
+            </div>
+            <div className="relative flex min-w-0 justify-center">{SWARM_ART}</div>
+          </div>
         </div>
-        <div className="relative flex min-w-0 justify-center">{SWARM_ART}</div>
+        <HomeCopy />
       </main>
       <SiteFooter />
     </div>

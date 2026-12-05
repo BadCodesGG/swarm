@@ -13,7 +13,7 @@ export const SITE_NAME = "Swarm";
 export const HOME_TITLE = "Swarm: an AI agent swarm in WebGPU, in two acts";
 
 export const SITE_DESCRIPTION =
-  "Inside an AI: watch a real agent swarm think, then see what happens when one tries to leave the box.";
+  "Inside an AI: watch an agent swarm think, then see what happens when one tries to leave the box.";
 
 /**
  * The static share image, public/og.jpg. There is no opengraph-image file convention here, so the

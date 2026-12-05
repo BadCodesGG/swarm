@@ -202,7 +202,12 @@ still image as props, shared by both acts); `inside/` (`hud`, `scrubber`, `count
 `box/trials-plot.tsx` (SVG); `audio-toggle.tsx`; `use-engine.ts` (`useSyncExternalStore` on the
 bus plus rAF polling, as cubic-mm's `use-hud.ts`). Routes `src/app/{page,inside/page,box/page,
 about/page}.tsx`, each through `pageMetadata()`; `robots.ts` and `sitemap.ts` read `src/lib/seo.ts`,
-whose `INDEXED_PATHS` a test keeps in step with every `page.tsx`.
+whose `INDEXED_PATHS` a test keeps in step with every `page.tsx`. `src/lib/seo-kit/` is the shared
+badcodes.dev kit, copied byte for byte (never edited here, so ESLint ignores it): robots names the AI
+crawlers only to allow them, the root layout's JSON-LD is a WebSite part of badcodes.dev plus the
+WebApplication, and `/llms.txt`, `/llms-full.txt` and the home page's About, How it works and FAQ
+(with its FAQPage JSON-LD) all read `src/lib/home-content.ts`. `/<INDEXNOW_KEY>.txt` is rewritten to
+`app/indexnow/[key]`, a 404 until the env var is set.
 
 `inside/` now also holds the instrument bank (`bank`, `charts`, `stage-strip`, `now-panel`, `key-panel`,
 `agent-lanes`), `roster`, `station-panel`, `recap-card`, `moment` (the shareable URL, samples only)
@@ -368,7 +373,9 @@ migrations; an unknown value falls back to its default on read.
 15. **Session text renders only as React text; ESLint `react/no-danger` is an error.** The import
     is untrusted input. Rejected: a sanitizer (nothing should be HTML at all). The one disabled line
     is the root layout's JSON-LD script: a static object from `src/lib/seo.ts` built from site
-    constants, never session text, serialised with `<` escaped.
+    constants, never session text, serialised with `<` escaped. The home page's FAQPage goes through
+    the copied seo-kit's `JsonLd` (ESLint ignores `src/lib/seo-kit/**`), also `<`-escaped and fed only
+    the static copy in `src/lib/home-content.ts`.
 16. **Widen the fixture `.gitignore` negation to `!src/lib/trace/__fixtures__/**/*.jsonl`.** The
     current `__fixtures__/*.jsonl` negation leaves the `subagents/` child files ignored.
 17. **Sequencing: the Act 1 hero frame lands before the parser**, on the contract and a minimal

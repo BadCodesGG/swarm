@@ -18,6 +18,10 @@ const eslintConfig = defineConfig([
     ".claude/**",
     // Launch clip output (git-ignored too): rendered video work and vendored libraries.
     "brag-output*/**",
+    // seo-kit is copied byte for byte from portfolio; never edit it here. Its JsonLd.tsx writes
+    // JSON-LD through dangerouslySetInnerHTML (with "<" escaped), which react/no-danger rejects.
+    "src/lib/seo-kit/**",
+    "scripts/indexnow.mjs",
   ]),
 ]);
 

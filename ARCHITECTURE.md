@@ -373,7 +373,9 @@ migrations; an unknown value falls back to its default on read.
 15. **Session text renders only as React text; ESLint `react/no-danger` is an error.** The import
     is untrusted input. Rejected: a sanitizer (nothing should be HTML at all). The one disabled line
     is the root layout's JSON-LD script: a static object from `src/lib/seo.ts` built from site
-    constants, never session text, serialised with `<` escaped.
+    constants, never session text, serialised with `<` escaped. The home page's FAQPage goes through
+    the copied seo-kit's `JsonLd` (ESLint ignores `src/lib/seo-kit/**`), also `<`-escaped and fed only
+    the static copy in `src/lib/home-content.ts`.
 16. **Widen the fixture `.gitignore` negation to `!src/lib/trace/__fixtures__/**/*.jsonl`.** The
     current `__fixtures__/*.jsonl` negation leaves the `subagents/` child files ignored.
 17. **Sequencing: the Act 1 hero frame lands before the parser**, on the contract and a minimal
